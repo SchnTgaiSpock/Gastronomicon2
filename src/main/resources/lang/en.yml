@@ -1,7 +1,7 @@
 addon: "Example Addon"
 
 item:
-  example_item:
+  butchers_knife:
     name: "Example Item"
     lore: |-
       <arrow> <insn>Right click a block</insn> to summon lightning

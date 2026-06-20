@@ -36,7 +36,7 @@ val pylonVersion = project.properties["pylon.version"] as String
 
 // Download dependencies
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.1.2.build.+")
     compileOnly("io.github.pylonmc:rebar:$rebarVersion")
     compileOnly("io.github.pylonmc:pylon:$pylonVersion")
 }
@@ -50,8 +50,7 @@ idea {
 }
 
 java {
-    // Use Java 21
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
 // Configuration for the output JAR
@@ -64,7 +63,7 @@ bukkit {
     name = project.name
     main = project.properties["main-class"] as String
     version = project.version.toString()
-    apiVersion = "1.21"
+    apiVersion = "26.1"
     depend = listOf("Rebar", "Pylon")
     load = BukkitPluginDescription.PluginLoadOrder.STARTUP
 }
@@ -89,5 +88,5 @@ tasks.runServer {
     }
 
     maxHeapSize = "2G"
-    minecraftVersion("1.21.11")
+    minecraftVersion("26.1")
 }
